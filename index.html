@@ -1,12 +1,71 @@
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Veranews</title>
-</head>
-<body>
-  <h1>Veranews</h1>
-  <p>Notícias em breve.</p>
-</body>
-</html>
+<style>
+  .veranews-faixa {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    margin: 16px auto;
+    gap: 3px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .veranews-faixa a {
+    flex: 1;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-decoration: none;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    transition: flex 0.3s ease;
+  }
+  .veranews-faixa a:hover { flex: 1.4; }
+  .veranews-faixa .icone {
+    font-size: 40px;
+    margin-bottom: auto;
+    margin-top: 40px;
+  }
+  .veranews-faixa .titulo {
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 13px;
+    padding: 14px 4px;
+    background: rgba(0, 0, 0, 0.35);
+  }
+  .vn-desporto  { background: linear-gradient(180deg, #43c75a, #0b5d1e); }
+  .vn-politica  { background: linear-gradient(180deg, #3a7bd5, #0a2a66); }
+  .vn-saude     { background: linear-gradient(180deg, #ff5a5a, #8e0e0e); }
+  .vn-sociedade { background: linear-gradient(180deg, #ffd93b, #b88a00); }
+  .vn-ciencia   { background: linear-gradient(180deg, #b388f5, #4a1f8f); }
+  @media (max-width: 600px) {
+    .veranews-faixa a { min-height: 180px; }
+    .veranews-faixa .icone { font-size: 26px; margin-top: 24px; }
+    .veranews-faixa .titulo { font-size: 9px; }
+  }
+</style>
+
+<div class="veranews-faixa">
+  <a href="desporto.html" class="vn-desporto">
+    <span class="icone">⚽</span>
+    <span class="titulo">Desporto</span>
+  </a>
+  <a href="politica.html" class="vn-politica">
+    <span class="icone">🏛️</span>
+    <span class="titulo">Política</span>
+  </a>
+  <a href="saude.html" class="vn-saude">
+    <span class="icone">🩺</span>
+    <span class="titulo">Saúde</span>
+  </a>
+  <a href="sociedade.html" class="vn-sociedade">
+    <span class="icone">👥</span>
+    <span class="titulo">Sociedade</span>
+  </a>
+  <a href="ciencia.html" class="vn-ciencia">
+    <span class="icone">🔬</span>
+    <span class="titulo">Ciência</span>
+  </a>
+  </div>
