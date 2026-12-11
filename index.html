@@ -141,7 +141,7 @@ footer a{color:#8fb4ff}
 <div id="google_translate_element" style="display:none"></div>
 <div class="nav"><ul id="menu" aria-label="Categorias"></ul></div>
 
-<main class="wrap" id="app"></main>
+<main class="wrap" id="app"><noscript><p style="padding:20px">Este site precisa de JavaScript. Ative o JavaScript nas definições do site no seu navegador e recarregue a página.</p></noscript></main>
 
 <footer>
   <div class="wrap">
@@ -152,6 +152,7 @@ footer a{color:#8fb4ff}
       <a href="#contacto">Contacto</a>
     </nav>
     <p>&copy; 2026 Veranews. Todos os direitos reservados.</p>
+    <p style="font-size:.75rem;opacity:.7">Versão 3</p>
     <p>Fotografias: próprias ou de bancos de imagem gratuitos, com crédito em cada legenda.</p>
   </div>
 </footer>
@@ -171,6 +172,19 @@ footer a{color:#8fb4ff}
 </div>
 
 <script>
+window.addEventListener("error", function(e){
+  var a = document.getElementById("app");
+  if(a && !a.innerHTML) a.innerHTML = '<p style="padding:20px">Ocorreu um erro ao carregar o site. Recarregue a página. (' + e.message + ')</p>';
+});
+</script>
+<script>
+/* Armazenamento seguro: se o navegador bloquear, o site continua a funcionar */
+const MEM = {};
+const LS = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return MEM[k] || null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){ MEM[k] = v; } }
+};
+
 /* ============ 1. CONFIGURAÇÃO (edite aqui) ============ */
 /* CONTACTOS: confirme/substitua pelos seus. O que ficar "" não aparece no site. */
 const CFG = {
@@ -242,7 +256,7 @@ function menu(ativo){
 /* ============ 3B. IDIOMAS (leitura em PT, EN, ES, FR) ============ */
 const LANGS = {pt:"Português",en:"English",es:"Español",fr:"Français"};
 function langInicial(){
-  const g = localStorage.getItem("vn_lang");
+  const g = LS.get("vn_lang");
   if(g && LANGS[g]) return g;                       /* escolha anterior do leitor */
   const n = (navigator.language || "pt").slice(0,2).toLowerCase();
   return LANGS[n] ? n : "en";                       /* idioma do navegador; outros -> inglês */
@@ -286,7 +300,7 @@ function trocarLingua(l){
   const antes = lang;
   if(l === antes) return;
   lang = l;
-  localStorage.setItem("vn_lang", l);
+  LS.set("vn_lang", l);
   marcarLingua();
   if(l === "pt"){
     /* voltar ao original: apagar o cookie do Google e recarregar */
@@ -359,4 +373,128 @@ sobre: `<div class="pg"><h1>Sobre nós</h1>
 <h2>Como trabalhamos</h2>
 <ul><li>Escrevemos os nossos textos. Não copiamos artigos de outros sites.</li><li>Indicamos as fontes no fim de cada artigo.</li><li>Corrigimos erros assim que os detetamos e mostramos a data da última atualização.</li><li>Separamos informação de opinião.</li></ul>
 <h2>Publicidade</h2>
-<p>O site pode mostrar anúncios para pagar os custos de funcionamento. Os anúncios nunca influenciam o que escrev
+<p>O site pode mostrar anúncios para pagar os custos de funcionamento. Os anúncios nunca influenciam o que escrevemos e vêm sempre identificados.</p>
+<h2>Fale connosco</h2>
+<p>Sugestões, correções e parcerias: <a href="#contacto">página de contacto</a>.</p></div>`,
+
+privacidade: `<div class="pg"><h1>Política de Privacidade</h1>
+<p>Última atualização: dezembro de 2026. Explicamos aqui que dados recolhemos, como usamos cookies e anúncios, e quais são os seus direitos.</p>
+<h2>Dados que recolhemos</h2>
+<p>Não pedimos registo para ler o site. Se nos escrever pelo formulário de contacto, usamos o seu nome e email apenas para responder. Podemos medir visitas de forma agregada (páginas vistas, tipo de aparelho).</p>
+<h2>Cookies</h2>
+<p>Usamos cookies necessários para o site funcionar e guardar a sua escolha sobre cookies. Cookies de publicidade e medição só são ativados se clicar em "Aceitar". Pode apagar os cookies a qualquer momento nas definições do navegador.</p>
+<h2>Tradução automática</h2>
+<p>O site pode ser lido em português, inglês, espanhol e francês. Quando escolhe um idioma diferente do original, o texto da página é enviado ao serviço Google Tradutor para ser traduzido, e o seu navegador guarda a sua escolha de idioma. As traduções automáticas podem ter erros; o texto de referência é sempre o português.</p>
+<h2>Publicidade (Google AdSense)</h2>
+<p>Fornecedores externos, incluindo a Google, usam cookies para mostrar anúncios com base nas suas visitas anteriores a este e a outros sites. Pode desativar a publicidade personalizada em <a href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a>. Mais informação: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">como a Google usa dados de sites parceiros</a>.</p>
+<h2>Ligações externas</h2>
+<p>Os artigos podem ter ligações para outros sites. Não controlamos o conteúdo nem as práticas desses sites.</p>
+<h2>Os seus direitos</h2>
+<p>Pode pedir acesso, correção ou eliminação dos dados que nos enviou, escrevendo para <a href="mailto:${CFG.email}">${CFG.email}</a>.</p>
+<h2>Alterações</h2>
+<p>Quando esta política mudar, a data acima será atualizada.</p></div>`,
+
+termos: `<div class="pg"><h1>Termos de uso</h1>
+<p>Ao usar o Veranews, aceita estes termos.</p>
+<h2>Conteúdo</h2>
+<p>Os textos e imagens do Veranews pertencem à redação ou aos autores indicados nos créditos. Pode partilhar ligações para os nossos artigos. Não pode copiar textos completos para outros sites sem autorização escrita.</p>
+<h2>Exatidão</h2>
+<p>Esforçamo-nos por publicar informação correta, mas ela pode mudar. O conteúdo é informativo e não substitui aconselhamento médico, jurídico ou financeiro.</p>
+<h2>Uso do site</h2>
+<p>Não é permitido usar o site para fins ilegais, tentar prejudicar o seu funcionamento ou recolher dados de forma automática sem permissão.</p>
+<h2>Ligações e anúncios</h2>
+<p>Não somos responsáveis por sites externos nem por produtos anunciados por terceiros.</p>
+<h2>Alterações</h2>
+<p>Podemos atualizar estes termos a qualquer momento. A versão em vigor é a publicada nesta página.</p></div>`,
+
+contacto: `<div class="pg"><h1>Contacto</h1>
+<p>Escreva-nos para enviar uma notícia, pedir uma correção ou falar de parcerias. Respondemos por email.</p>
+<p>Email: <a href="mailto:${CFG.email}">${CFG.email}</a></p>
+${CFG.telefone ? `<p>Telefone: <a href="tel:${CFG.telefone.replace(/\s/g,"")}">${CFG.telefone}</a></p>` : ""}
+${CFG.whatsapp ? `<p>WhatsApp: <a href="https://wa.me/${CFG.whatsapp}" target="_blank" rel="noopener">enviar mensagem</a></p>` : ""}
+${CFG.telegram ? `<p>Telegram: <a href="https://t.me/${CFG.telegram}" target="_blank" rel="noopener">@${CFG.telegram}</a></p>` : ""}
+<p>Redação: ${CFG.local}</p>
+<form class="ct" id="ct">
+<input id="ct-n" placeholder="O seu nome" required aria-label="Nome">
+<input id="ct-e" type="email" placeholder="O seu email" required aria-label="Email">
+<textarea id="ct-m" rows="5" placeholder="A sua mensagem" required aria-label="Mensagem"></textarea>
+<button class="btn" type="submit">Enviar mensagem</button>
+</form></div>`
+};
+
+/* ============ 5. ROTAS ============ */
+function rota(){
+  const h = decodeURIComponent(location.hash.replace(/^#/,"")) || "inicio";
+  const [p, arg] = h.split("/");
+  let html, ativo = "inicio", titulo = "Veranews | Notícias e análise em português";
+  if(p === "cat"){ html = paginaCat(arg); ativo = arg; titulo = arg + " | Veranews"; }
+  else if(p === "artigo"){ html = paginaArtigo(arg); const n = NOTICIAS.find(x=>x.id===arg); if(n){ ativo = n.cat; titulo = n.titulo + " | Veranews"; } }
+  else if(PAGINAS[p]){ html = PAGINAS[p]; ativo = ""; titulo = p.charAt(0).toUpperCase() + p.slice(1) + " | Veranews"; }
+  else html = paginaInicio();
+  $("#app").innerHTML = html;
+  document.title = titulo;
+  menu(ativo);
+  marcarLingua();
+  if(lang !== "pt") setTimeout(() => aplicarLingua(lang), 500);
+  window.scrollTo(0,0);
+  const f = $("#ct");
+  if(f) f.onsubmit = e => {
+    e.preventDefault();
+    const corpo = `Nome: ${$("#ct-n").value}\nEmail: ${$("#ct-e").value}\n\n${$("#ct-m").value}`;
+    location.href = `mailto:${CFG.email}?subject=${encodeURIComponent("Contacto pelo site Veranews")}&body=${encodeURIComponent(corpo)}`;
+  };
+}
+addEventListener("hashchange", rota);
+rota();
+
+/* ============ 6. ASSISTENTE ============ */
+const RESP = [
+  {k:["idioma","lingua","traduzir","traducao","translate","english","ingles","espanhol","frances"],r:"Pode ler o site em português, inglês, espanhol ou francês. Escolha o idioma nos botões no topo da página.",l:"#inicio",t:"Ir para o início"},
+  {k:["privacidade","dados","cookies"],r:"Explicamos que dados recolhemos, como usamos cookies e anúncios, e os seus direitos.",l:"#privacidade",t:"Política de Privacidade"},
+  {k:["termos","regras","condicoes"],r:"Veja as regras de uso do site e dos nossos conteúdos.",l:"#termos",t:"Termos de uso"},
+  {k:["contacto","contato","email","falar","correcao","erro"],r:"Pode escrever-nos para enviar notícias, pedir correções ou propor parcerias.",l:"#contacto",t:"Contacto"},
+  {k:["sobre","quem","redacao","equipa"],r:"Somos uma redação em Moçambique que escreve notícias originais e indica as fontes.",l:"#sobre",t:"Sobre nós"},
+  {k:["portugal","brasil","espanha","pais"],r:"Os destaques de Portugal, Brasil e Espanha estão no topo da página inicial.",l:"#inicio",t:"Ver destaques por país"},
+  {k:["noticias","categorias","desporto","politica","economia","saude","educacao","tecnologia","sociedade","cultura","mundo"],r:"Use o menu no topo para escolher uma categoria ou volte à página principal.",l:"#inicio",t:"Ir para o início"}
+];
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function msg(txt, quem, link){
+  const d = document.createElement("div");
+  d.className = "m " + quem;
+  d.textContent = txt;
+  if(link){ const a = document.createElement("a"); a.href = link.l; a.textContent = link.t; a.onclick = () => $("#bot").classList.remove("on"); d.appendChild(document.createElement("br")); d.appendChild(a); }
+  $("#msgs").appendChild(d);
+  $("#msgs").scrollTop = 1e6;
+}
+msg("Olá! Sou o assistente do Veranews. Pergunte por privacidade, termos, contacto, sobre nós ou notícias.","b");
+$("#bot-b").onclick = () => { $("#bot").classList.toggle("on"); $("#bot-i").focus(); };
+$("#bot-x").onclick = () => $("#bot").classList.remove("on");
+$("#bot-f").onsubmit = e => {
+  e.preventDefault();
+  const v = $("#bot-i").value.trim();
+  if(!v) return;
+  msg(v,"u");
+  $("#bot-i").value = "";
+  const q = norm(v);
+  const hit = RESP.find(x => x.k.some(k => q.includes(k)));
+  setTimeout(() => hit ? msg(hit.r,"b",hit) : msg("Não percebi. Tente: privacidade, termos, contacto, sobre nós ou notícias.","b"), 350);
+};
+
+/* ============ 7. COOKIES E ANÚNCIOS ============ */
+function carregarAnuncios(){
+  /* DEPOIS de aprovado no AdSense, cole aqui o seu script, por exemplo:
+     const s = document.createElement("script");
+     s.async = true;
+     s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX";
+     s.crossOrigin = "anonymous";
+     document.head.appendChild(s);
+  */
+}
+const esc_ck = LS.get("vn_ck");
+if(!esc_ck) $("#ck").classList.add("on");
+else if(esc_ck === "sim") carregarAnuncios();
+$("#ck-s").onclick = () => { LS.set("vn_ck","sim"); $("#ck").classList.remove("on"); carregarAnuncios(); };
+$("#ck-n").onclick = () => { LS.set("vn_ck","nao"); $("#ck").classList.remove("on"); };
+</script>
+</body>
+</html>
