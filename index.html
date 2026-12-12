@@ -373,6 +373,23 @@
       "founder": { "@type": "Person", "name": "Izequel Patrick Jo", "jobTitle": "Proprietário e redator", "email": "izequelpatrick@gmail.com" }
     }
     </script>
+
+    <!-- Google Analytics 4: apenas com consentimento -->
+    <script>
+        function iniciarAnalytics() {
+            if (window.veranewsAnalyticsStarted) return;
+            window.veranewsAnalyticsStarted = true;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { window.dataLayer.push(arguments); };
+            gtag('js', new Date());
+            gtag('config', 'G-7ZE1PDK3YM', {allow_google_signals: false, allow_ad_personalization_signals: false});
+            var tag = document.createElement('script');
+            tag.async = true;
+            tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-7ZE1PDK3YM';
+            document.head.appendChild(tag);
+        }
+        try { if (localStorage.getItem('veranews_cookies') === 'ok') iniciarAnalytics(); } catch (e) {}
+    </script>
 </head>
 <body>
 
@@ -1911,6 +1928,7 @@
         function responderCookies(valor) {
             $('cookie-box').style.display = 'none';
             localStorage.setItem('veranews_cookies', valor);
+            if (valor === 'ok') iniciarAnalytics();
         }
         if (localStorage.getItem('veranews_cookies')) $('cookie-box').style.display = 'none';
 
